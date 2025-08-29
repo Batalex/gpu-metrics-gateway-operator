@@ -1,0 +1,17 @@
+# Copyright 2025 Canonical
+# See LICENSE file for licensing details.
+
+options:
+  dcgm-exporter-service:
+    type: string
+    description: |
+      DCGM Exporter K8s service name
+
+    default: "nvidia-dcgm-exporter"
+
+  dcgm-exporter-namespace:
+    type: string
+    description: |
+      K8s namespace where DCGM Exporter is running
+
+    default: "gpu-operator-resources"

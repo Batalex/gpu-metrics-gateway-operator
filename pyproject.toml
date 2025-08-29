@@ -1,0 +1,72 @@
+[project]
+name = "gpu-metrics-gateway"
+version = "0.1.0"
+description = ""
+authors = [
+  { name = "alex.batisse@canonical.com" },
+]
+license = { text = "Apache2" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ops (>=3.2.0,<4.0.0)",
+  "lightkube (>=0.17.2,<0.18.0)",
+  "httpx (>=0.28.1,<0.29.0)",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.charm-libs.dependencies]
+ops = "^3.2.0"
+poetry-core = "*"
+# grafana_agent/v0/cos_agent.py requires pydantic <2
+pydantic = "^1.10.17, <2"
+pyyaml = "^6.0.1"
+cosl = "^0.0.57"
+
+# Testing tools configuration
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+log_cli_level = "INFO"
+
+# Linting tools configuration
+[tool.ruff]
+line-length = 99
+lint.select = ["E", "W", "F", "C", "N", "D", "I001"]
+lint.extend-ignore = [
+  "D105",
+  "D107",
+  "D203",
+  "D204",
+  "D213",
+  "D215",
+  "D400",
+  "D404",
+  "D406",
+  "D407",
+  "D408",
+  "D409",
+  "D413",
+]
+extend-exclude = ["__pycache__", "*.egg_info"]
+lint.per-file-ignores = { "tests/*" = ["D100", "D101", "D102", "D103", "D104"] }
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.codespell]
+skip = "build,lib,venv,icon.svg,.tox,.git,.mypy_cache,.ruff_cache,.coverage"
+
+[tool.pyright]
+include = ["src"]
+extraPaths = ["./lib", "src"]
+
+[tool.poetry.requires-plugins]
+poetry-plugin-export = ">=1.8"

@@ -1,0 +1,14 @@
+# Copyright 2025 Canonical
+# See LICENSE file for licensing details.
+
+name: gpu-metrics-gateway
+title: GPU metrics gateway
+summary: A gateway to scrape GPU metrics.
+description: |
+  This charm acts as a proxy, exposing metrics from the dcgm-export in a charming way.
+
+provides:
+  metrics-endpoint:
+    interface: prometheus_scrape
+  grafana-dashboard:
+    interface: grafana_dashboard
